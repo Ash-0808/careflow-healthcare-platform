@@ -1,3 +1,22 @@
 spring:
   application:
     name: careflow-backend
+
+  datasource:
+    url: ${CAREFLOW_DB_URL:jdbc:postgresql://localhost:5432/careflow}
+    username: ${CAREFLOW_DB_USER:careflow_user}
+    password: ${CAREFLOW_DB_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
